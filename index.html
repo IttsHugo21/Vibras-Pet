@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibras Pet's | Tu tienda de animales en Zaragoza</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        brand: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        'pet-orange': '#FF7A00',
+                        'pet-dark': '#1A202C',
+                        'pet-accent': '#FFF5EB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+        .legal-text h2 { @apply text-xl font-bold mt-6 mb-3 text-pet-dark; }
+        .legal-text p { @apply mb-4 text-gray-600 leading-relaxed; }
+        .legal-text ul { @apply list-disc ml-6 mb-4 text-gray-600; }
+        .legal-text li { @apply mb-2; }
+        body { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                <div class="bg-pet-orange p-2 rounded-lg mr-3">
+                    <i class="fa-solid fa-dog text-white text-xl"></i>
+                </div>
+                <span class="font-brand text-2xl font-bold text-pet-dark">Vibras Pet's</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <button onclick="navigateTo('home')" class="font-medium hover:text-pet-orange transition">Inicio</button>
+                <button onclick="scrollToId('servicios')" class="font-medium hover:text-pet-orange transition">Servicios</button>
+                <button onclick="scrollToId('contacto')" class="font-medium hover:text-pet-orange transition">Ubicación</button>
+                <a href="tel:641195691" class="bg-pet-orange text-white px-5 py-2.5 rounded-full font-semibold hover:bg-orange-600 transition shadow-md">
+                    <i class="fa-solid fa-phone mr-2"></i> 641 19 56 91
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 p-4 space-y-4 shadow-xl">
+            <button onclick="navigateTo('home'); toggleMenu()" class="block w-full text-left font-medium py-2">Inicio</button>
+            <button onclick="scrollToId('servicios'); toggleMenu()" class="block w-full text-left font-medium py-2">Servicios</button>
+            <button onclick="scrollToId('contacto'); toggleMenu()" class="block w-full text-left font-medium py-2">Ubicación</button>
+            <a href="tel:641195691" class="block bg-pet-orange text-white text-center py-3 rounded-xl font-bold">Llamar Ahora</a>
+        </div>
+    </header>
+
+    <main class="mt-20">
+        <!-- SECCIÓN: INICIO (HOME) -->
+        <section id="home" class="page-section active">
+            <!-- Hero -->
+            <div class="relative bg-pet-accent py-16 md:py-24 overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-10 md:mb-0 z-10">
+                        <div class="inline-flex items-center bg-white px-3 py-1 rounded-full text-pet-orange font-bold text-sm mb-6 shadow-sm">
+                            <i class="fa-solid fa-star mr-2"></i> 4,9 (13 reseñas en Google)
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-brand font-bold text-pet-dark leading-tight mb-6">
+                            Tu mascota merece las mejores <span class="text-pet-orange">vibras.</span>
+                        </h1>
+                        <p class="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed">
+                            Cuidamos de tus compañeros peludos en Zaragoza con amor, respeto y los mejores productos. Compra en tienda o pide a domicilio.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="scrollToId('contacto')" class="bg-pet-dark text-white px-8 py-4 rounded-2xl font-bold hover:bg-black transition shadow-lg">
+                                Ver Horarios
+                            </button>
+                            <a href="https://maps.google.com/?q=C.+de+Juan+Pablo+Bonet,+20,+50006+Zaragoza" target="_blank" class="bg-white border-2 border-gray-100 text-pet-dark px-8 py-4 rounded-2xl font-bold hover:bg-gray-50 transition shadow-sm">
+                                Cómo llegar
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 relative">
+                        <!-- Imagen representativa -->
+                        <div class="rounded-3xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition duration-500">
+                            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=800" alt="Mascotas felices" class="w-full h-auto">
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl flex items-center">
+                            <div class="bg-green-100 p-3 rounded-xl mr-3">
+                                <i class="fa-solid fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-pet-dark">Entrega a domicilio</p>
+                                <p class="text-xs text-gray-500">Disponible en Zaragoza</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etiquetas de Identidad -->
+            <div class="bg-white py-12 border-b border-gray-100">
+                <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-8 md:gap-16">
+                    <div class="flex items-center text-gray-600">
+                        <i class="fa-solid fa-rainbow text-2xl text-indigo-400 mr-3"></i>
+                        <span class="font-semibold">Amigable con la comunidad LGBTQ+</span>
+                    </div>
+                    <div class="flex items-center text-gray-600">
+                        <i class="fa-solid fa-venus text-2xl text-pink-400 mr-3"></i>
+                        <span class="font-semibold">Propietarias mujeres</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicios -->
+            <div id="servicios" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-brand font-bold text-pet-dark">Nuestros Servicios</h2>
+                    <p class="mt-4 text-gray-500">Todo pensado para la comodidad de tus mejores amigos.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-8 rounded-3xl border border-transparent hover:border-pet-orange transition">
+                        <div class="w-14 h-14 bg-orange-100 text-pet-orange rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Compra en tienda</h3>
+                        <p class="text-gray-600">Visítanos en Juan Pablo Bonet y descubre nuestra selección de alimentación, accesorios y más.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-3xl border border-transparent hover:border-pet-orange transition">
+                        <div class="w-14 h-14 bg-blue-100 text-blue-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-truck"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">A domicilio</h3>
+                        <p class="text-gray-600">Si no puedes venir, te lo llevamos. Servicio rápido y cómodo para toda la ciudad.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-3xl border border-transparent hover:border-pet-orange transition">
+                        <div class="w-14 h-14 bg-purple-100 text-purple-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Atención Experta</h3>
+                        <p class="text-gray-600">Asesoramiento personalizado para el cuidado de tu perro, gato u otro pequeño animal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ubicación y Horario -->
+            <div id="contacto" class="bg-pet-dark text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-brand font-bold mb-8">Dónde estamos</h2>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-location-dot text-pet-orange text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <p class="font-bold text-lg">Dirección</p>
+                                    <p class="text-gray-400">C. de Juan Pablo Bonet, 20, 50006 Zaragoza</p>
+                                    <p class="text-xs text-gray-500 mt-1">J4R6+7C Zaragoza (Plus Code)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-clock text-pet-orange text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <p class="font-bold text-lg">Horario de Apertura</p>
+                                    <p class="text-gray-400">Lunes a Viernes: 10:00 - 15:00 | 16:00 - 20:30</p>
+                                    <p class="text-gray-400">Sábados: 10:00 - 14:00</p>
+                                    <p class="text-green-400 text-sm font-bold mt-2"><i class="fa-solid fa-circle text-[8px] mr-2"></i> Abierto hoy hasta las 15:00</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-phone text-pet-orange text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <p class="font-bold text-lg">Teléfono</p>
+                                    <a href="tel:641195691" class="text-2xl font-brand font-bold hover:text-pet-orange transition">641 19 56 91</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl overflow-hidden h-80 md:h-full min-h-[400px] border-4 border-white/10 relative">
+                        <!-- Mapa Estático / Mockup -->
+                        <div class="absolute inset-0 bg-gray-800 flex flex-col items-center justify-center text-center p-6">
+                            <i class="fa-solid fa-map-location-dot text-6xl text-white/20 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-4">Ver en el mapa</h3>
+                            <a href="https://maps.google.com/?q=C.+de+Juan+Pablo+Bonet,+20,+50006+Zaragoza" target="_blank" class="bg-pet-orange text-white px-8 py-3 rounded-xl font-bold hover:bg-orange-600 transition">Abrir Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: AVISO LEGAL -->
+        <section id="aviso-legal" class="page-section py-20 max-w-4xl mx-auto px-4 legal-text">
+            <h1 class="text-3xl font-brand font-bold text-pet-dark mb-8">Aviso Legal</h1>
+            <p>En cumplimiento de lo previsto en la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico, se informa que el sitio web <strong>Vibras Pet's</strong> es propiedad de la entidad con domicilio en C. de Juan Pablo Bonet, 20, 50006 Zaragoza.</p>
+            
+            <h2>1. Condiciones Generales</h2>
+            <p>El acceso y uso de este sitio web atribuye la condición de usuario e implica la aceptación plena y sin reservas de todas y cada una de las disposiciones incluidas en este Aviso Legal.</p>
+            
+            <h2>2. Propiedad Intelectual</h2>
+            <p>Los derechos de propiedad intelectual del contenido de las páginas web, su diseño gráfico y códigos son titularidad de Vibras Pet's y, por tanto, queda prohibida su reproducción, distribución, comunicación pública, transformación o cualquier otra actividad que se pueda realizar con los contenidos de sus páginas web ni aun citando las fuentes, salvo consentimiento por escrito.</p>
+            
+            <h2>3. Responsabilidad</h2>
+            <p>Vibras Pet's no se hace responsable de la información y contenidos almacenados en foros, redes sociales o cualquier otro medio que permita a terceros publicar contenidos de forma independiente en la página web del prestador.</p>
+        </section>
+
+        <!-- SECCIÓN: POLÍTICA DE PRIVACIDAD -->
+        <section id="privacidad" class="page-section py-20 max-w-4xl mx-auto px-4 legal-text">
+            <h1 class="text-3xl font-brand font-bold text-pet-dark mb-8">Política de Privacidad</h1>
+            <p>Vibras Pet's informa a los usuarios del sitio web sobre su política respecto del tratamiento y protección de los datos de carácter personal de los usuarios y clientes que puedan ser recabados por la navegación o contratación de servicios a través de su sitio web.</p>
+
+            <h2>Responsable del Tratamiento</h2>
+            <ul>
+                <li><strong>Nombre:</strong> Vibras Pet's</li>
+                <li><strong>Ubicación:</strong> C. de Juan Pablo Bonet, 20, 50006 Zaragoza</li>
+                <li><strong>Finalidad:</strong> Gestión de consultas, pedidos y servicios solicitados por el cliente.</li>
+            </ul>
+
+            <h2>Sus Derechos</h2>
+            <p>Usted tiene derecho a obtener confirmación sobre si en Vibras Pet's estamos tratando sus datos personales, por tanto tiene derecho a acceder a sus datos personales, rectificar los datos inexactos o solicitar su supresión cuando los datos ya no sean necesarios.</p>
+            
+            <h2>Conservación de Datos</h2>
+            <p>Los datos personales proporcionados se conservarán mientras se mantenga la relación comercial o durante los años necesarios para cumplir con las obligaciones legales.</p>
+        </section>
+
+        <!-- SECCIÓN: COOKIES -->
+        <section id="cookies" class="page-section py-20 max-w-4xl mx-auto px-4 legal-text">
+            <h1 class="text-3xl font-brand font-bold text-pet-dark mb-8">Política de Cookies</h1>
+            <p>Una cookie es un fichero que se descarga en su ordenador al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo.</p>
+            
+            <h2>Tipo de cookies utilizadas</h2>
+            <ul>
+                <li><strong>Cookies propias:</strong> Aquellas que se envían al equipo terminal del usuario desde un equipo o dominio gestionado por el propio editor.</li>
+                <li><strong>Cookies técnicas:</strong> Necesarias para la navegación y el buen funcionamiento de nuestra página web.</li>
+            </ul>
+
+            <h2>Cómo desactivar las cookies</h2>
+            <p>Usted puede permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador.</p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-50 border-t border-gray-100 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-pet-orange p-2 rounded-lg mr-3">
+                            <i class="fa-solid fa-dog text-white text-xl"></i>
+                        </div>
+                        <span class="font-brand text-2xl font-bold text-pet-dark">Vibras Pet's</span>
+                    </div>
+                    <p class="text-gray-500 max-w-sm mb-6">Tienda de animales en Zaragoza enfocada en el bienestar de tus compañeros con un trato cercano y profesional.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-400 hover:text-pet-orange transition border border-gray-100"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-400 hover:text-pet-orange transition border border-gray-100"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-pet-dark mb-6 text-lg">Información</h4>
+                    <ul class="space-y-4 text-gray-500">
+                        <li><button onclick="navigateTo('home')" class="hover:text-pet-orange transition">Inicio</button></li>
+                        <li><button onclick="scrollToId('servicios')" class="hover:text-pet-orange transition">Servicios</button></li>
+                        <li><button onclick="scrollToId('contacto')" class="hover:text-pet-orange transition">Contacto</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-pet-dark mb-6 text-lg">Legal</h4>
+                    <ul class="space-y-4 text-gray-500">
+                        <li><button onclick="navigateTo('aviso-legal')" class="hover:text-pet-orange transition">Aviso Legal</button></li>
+                        <li><button onclick="navigateTo('privacidad')" class="hover:text-pet-orange transition">Privacidad</button></li>
+                        <li><button onclick="navigateTo('cookies')" class="hover:text-pet-orange transition">Cookies</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-200 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 Vibras Pet's Zaragoza. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-pet-dark text-white p-6 z-[100] transform transition-transform duration-500 translate-y-full">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-gray-300">Utilizamos cookies para mejorar tu experiencia. Al navegar aceptas nuestra <button onclick="navigateTo('cookies')" class="underline">política de cookies</button>.</p>
+            <button onclick="acceptCookies()" class="bg-pet-orange text-white px-8 py-2 rounded-lg font-bold hover:bg-orange-600 transition whitespace-nowrap">Aceptar todo</button>
+        </div>
+    </div>
+
+    <script>
+        // Navegación entre secciones/páginas
+        function navigateTo(id) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Mostrar la seleccionada
+            document.getElementById(id).classList.add('active');
+            // Volver arriba
+            window.scrollTo(0, 0);
+        }
+
+        // Scroll suave dentro de la home
+        function scrollToId(id) {
+            // Asegurarnos de que estamos en la home
+            navigateTo('home');
+            setTimeout(() => {
+                const element = document.getElementById(id);
+                if (element) {
+                    const offset = 100; // Espacio para el header fijo
+                    const bodyRect = document.body.getBoundingClientRect().top;
+                    const elementRect = element.getBoundingClientRect().top;
+                    const elementPosition = elementRect - bodyRect;
+                    const offsetPosition = elementPosition - offset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }, 10);
+        }
+
+        // Menú Móvil
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars';
+            } else {
+                icon.className = 'fa-solid fa-xmark';
+            }
+        }
+
+        // Banner de Cookies
+        function acceptCookies() {
+            const banner = document.getElementById('cookie-banner');
+            banner.classList.add('translate-y-full');
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        window.onload = () => {
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    document.getElementById('cookie-banner').classList.remove('translate-y-full');
+                }, 2000);
+            }
+        };
+    </script>
+</body>
+</html>
